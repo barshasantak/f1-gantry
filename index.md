@@ -1,5 +1,6 @@
 # F1-Gantry
-A production-grade, native **Swift / SwiftUI** application simulating the official FIA Formula 1 starting gantry system. It features high-fidelity visual rendering, a zero-dependency in-memory audio synthesizer, a non-blocking monotonic state machine, sub-millisecond reaction telemetry with jump-start penalty validation and competitive timing leaderboard.
+A production-grade, native **Swift / SwiftUI** application simulating the official FIA Formula 1 starting gantry system. 
+It features high-fidelity visual rendering, a zero-dependency in-memory audio synthesizer, a non-blocking monotonic state machine, sub-millisecond reaction telemetry with jump-start penalty validation and competitive timing leaderboard.
 
 <br>
 
@@ -32,7 +33,7 @@ The timing sequences, light layout, and penalties implemented in this simulator 
 | **Lamp Layout** | Two horizontal rows of 5 red lights positioned over the grid. Green lights indicate track clearance or race start. | 2 Rows × 5 Columns Red + 2 Rows × 1 Column Green. Synchronized vertically per column. |
 | **Countdown Interval** | Red lights illuminate sequentially at **1.0-second intervals** (Column 1 through Column 5). | Non-blocking 1.0-second intervals via `Task.sleep` using monotonic clock tracking. |
 | **Random Hold Window** | Once all 5 red lights are illuminated, the preset system initiates a random delay of **0.2s to 3.0s** (extended to 1.0s–4.0s here for human testing). | `Double.random(in: 1.0...4.0)` |
-| **The "Start" (Lights Out)** | The race start is signalled by **all red lights being extinguished simultaneously**. | Reds immediately extinguish, greens illuminate, and `ContinuousClock.now` records the start mark. |
+| **The "Start" (Lights Out)** | The race start is signaled by **all red lights being extinguished simultaneously**. | Reds immediately extinguish, greens illuminate, and `ContinuousClock.now` records the start mark. |
 | **Green Light Duration** | Green lights remain illuminated for track clearance after the start. | Maintained for exactly **3.0 seconds**, after which the system resets to the initial idle state. |
 | **Jump Start (False Start)** | **Art. 48.1.a:** A car moves before the red lights are extinguished. Penalized with a **5-second time penalty** or drive-through. | If **"START RACE CAR"** is pressed before `currentState == .lightsOutGo`, a **FALSE START** is flagged, the run aborts, and a 5.0s penalty is logged. |
 
